@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/((?!pix(?:/.*)?$).*)", "destination": "/" }],
+  "rewrites": [{ "source": "/((?!(?:pix|cupom)(?:/.*)?$).*)", "destination": "/" }],
   "headers": [
     {
       "source": "/(.*)",
