@@ -11,11 +11,16 @@ export default function Home() {
     >
       {/* Hero Section */}
       <div className="relative h-screen w-full overflow-hidden">
-        {/* Full Screen Image */}
+        {/* Full Screen Video */}
         <div className="absolute inset-0 w-full h-full">
-          <img
-            src="/images/gallery/home-nova.png"
-            alt="Daline Ribeiro — Dança e Movimento"
+          <video
+            src="/videos/home.mp4"
+            poster="/images/gallery/home-nova.png"
+            autoPlay
+            loop
+            muted
+            playsInline
+            aria-label="Daline Ribeiro — Dança e Movimento"
             className="w-full h-full object-cover"
           />
           
