@@ -14,7 +14,7 @@ export default function Home() {
         {/* Full Screen Video */}
         <div className="absolute inset-0 w-full h-full">
           <video
-            src="/videos/home.mp4"
+            src="/videos/home-hq.mp4"
             poster="/images/gallery/home-nova.png"
             autoPlay
             loop
