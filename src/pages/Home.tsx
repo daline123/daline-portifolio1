@@ -1,6 +1,37 @@
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 export default function Home() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+
+    const tryPlay = () => {
+      video.muted = true;
+      video.play().catch(() => {});
+    };
+
+    tryPlay();
+
+    const onFirstInteraction = () => {
+      if (video.paused) tryPlay();
+    };
+    window.addEventListener('touchstart', onFirstInteraction, { once: true, passive: true });
+    window.addEventListener('click', onFirstInteraction, { once: true });
+
+    return () => {
+      window.removeEventListener('touchstart', onFirstInteraction);
+      window.removeEventListener('click', onFirstInteraction);
+    };
+  }, []);
+
   return (
     <motion.main
       initial={{ opacity: 0 }}
@@ -14,13 +45,15 @@ export default function Home() {
         {/* Full Screen Video */}
         <div className="absolute inset-0 w-full h-full">
           <video
-            src="/videos/home-hq.mp4#t=0.001"
+            ref={videoRef}
+            src="/videos/home-hq.mp4"
             autoPlay
             loop
             muted
             playsInline
             preload="auto"
-            onCanPlay={(e) => {
+            onLoadedData={(e) => {
+              e.currentTarget.muted = true;
               e.currentTarget.play().catch(() => {});
             }}
             aria-label="Daline Ribeiro — Dança e Movimento"
