@@ -14,12 +14,15 @@ export default function Home() {
         {/* Full Screen Video */}
         <div className="absolute inset-0 w-full h-full">
           <video
-            src="/videos/home-hq.mp4"
-            poster="/images/gallery/home-nova.png"
+            src="/videos/home-hq.mp4#t=0.001"
             autoPlay
             loop
             muted
             playsInline
+            preload="auto"
+            onCanPlay={(e) => {
+              e.currentTarget.play().catch(() => {});
+            }}
             aria-label="Daline Ribeiro — Dança e Movimento"
             className="w-full h-full object-cover"
           />
