@@ -67,12 +67,12 @@ export default function Home() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5, duration: 0.8 }}
             >
-              <h1 className="text-ink-primary font-display font-bold text-4xl md:text-6xl lg:text-7xl lowercase leading-[0.8] mb-4 tracking-[-0.02em]">
+              <h1
+                style={{ fontFamily: "'Reenie Beanie', cursive", color: '#2E1A12' }}
+                className="font-normal text-3xl md:text-5xl lg:text-6xl lowercase leading-[0.85]"
+              >
                 daline ribeiro
               </h1>
-              <p className="text-ink-primary font-display font-normal text-sm md:text-xl tracking-[0.1em] lowercase">
-                dança. corpo. movimento
-              </p>
             </motion.div>
           </div>
         </div>
