@@ -69,7 +69,7 @@ export default function Home() {
             >
               <h1
                 style={{ fontFamily: "'Reenie Beanie', cursive", color: '#2E1A12' }}
-                className="font-normal text-3xl md:text-5xl lg:text-6xl lowercase leading-[0.85]"
+                className="font-normal text-[45px] md:text-[72px] lg:text-[90px] lowercase leading-[0.85]"
               >
                 daline ribeiro
               </h1>
